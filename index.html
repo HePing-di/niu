@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html data-page-node-id="DvYfd7ukfku4gawCdpVpUz" lang="zh-CN"><!--pnid:AgmPKkGtqTm1wlp3pjRJnl--><head data-page-node-id="hD6vHuswlAYU9g86Gjhg4S"><!--pnid:Z3KU51Y88rJjUia2CBu90K-->
+<script data-page-node-id="davNNHfaCRXg8usk0LEQbb" src="/smartpage_comm/inject.js"></script><!--pnid:WYLvyE8KhbEE5f84FIoVIN-->
+  <!--pnid:2HBOdZdd7ZMbYo2iHtzuxQ--><!-- ============================================================= --><!--pnid:M1OtqbPAXp5rDLMRB6BrR3-->
+  <!--pnid:MnI1z20JeF3qHkxjp9MeUG--><!-- [SS:HEAD] 固定区 · 勿手改                                      --><!--pnid:NmRM1M3s1RCync821PNUTn-->
+  <!--pnid:fElYhikbrRGwKHM3Uxof2x--><!-- 宿主自动注入 window.SmartsheetRuntime；本区只声明 meta + 依赖。 --><!--pnid:kyOMeuBsUmMlzhbav3GApD-->
+  <!--pnid:X5Cu5iVTez6Y7ZO1OBMnON--><!-- ============================================================= --><!--pnid:XfXMlm27yJflln4c7n3cdA-->
+  <meta data-page-node-id="8Dgc4Q3Hh6AYYAFlF37szH" charset="UTF-8"><!--pnid:YDKmXq9BqPPgGL35SXDqcg-->
+  <meta data-page-node-id="Wmhxl2Pweo32QfYnW0MDpt" name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><!--pnid:D1NFwrewBxWHeD09O4rmRz-->
+  <title data-page-node-id="Af2u6uTBuSYa6Lcd7EoCbZ" data-pnid-children="rrszrlHzKVDhJDv2qbtjBE">磁力金牛出价模拟器 · 卖货ROI出价参值</title><!--pnid:8MYy8pv7MvE6cGBqLUyMUv-->
+  <meta data-page-node-id="vKdGhTHH1d0WozXTSr7LkP" content="磁力金牛，卖货ROI，净成交ROI，出价模拟器" name="keywords"><!--pnid:WoZjQrLO5cKDNH6HjExvFM-->
+  <meta data-page-node-id="EEEhrACpwZBTA0RkG1tjph" name="description" content="磁力金牛卖货ROI出价模拟器，输入售价、成本、退货率等参数，快速测算盈亏投产比、卖货ROI标准值、商品购买参考出价及加价区间，支持自营商品与达人带货两种模式，出价仅供参考。"><!--pnid:b0hiDjC1wUFzB74xEfKIDK-->
+  <!--pnid:C8hKp6BufcMGsaUBaNM5NG--><!-- 通用数据层（固定库，随 .aipage 一起打包） --><!--pnid:OyPPXIGzyff9w1H9aoWeTJ-->
+  <script data-page-node-id="HedG7x8xzMDVZ6lWDeYHF2" src="./assets/ss-data-layer.js"></script><style>@keyframes ai-page-jump-highlight-fade { 0% { box-shadow: inset 0 0 0 2px #0088ff; border-radius: 4px; } 100% { box-shadow: inset 0 0 0 2px transparent; border-radius: 4px; } }.ai-page-jump-highlight { animation: ai-page-jump-highlight-fade 5s ease-out forwards; }</style><!--pnid:f3QAgGx63NMuYTxdA6loS9-->
+  <!--pnid:5LW1DnoPdAm6JS2SVCQvVs--><!-- 响应式基础样式垫片（固定区·勿手改）：多端兜底 + 主题变量 + 触控增强，业务样式仍写在 [PAGE:STYLE] --><!--pnid:2DA9oxgGjG6SIbtPG9KiMv-->
+  <style data-page-node-id="90G5Mrsj3wktfnfTliqf9a" data-pnid-children="KStlDEk81bT7vASvEqaEdc" id="ss-base-reset">
+    /* ── 主题变量（浅色默认）· 业务区用 var(--ss-*) 引用，自动跟随系统深浅色 ── */
+    :root {
+      --ss-bg: #ffffff;
+      --ss-fg: #1f2329;
+      --ss-muted: #8f959e;
+      --ss-muted-bg: #f5f6f7;
+      --ss-border: #e5e6eb;
+      --ss-card: #ffffff;
+      --ss-card-fg: #1f2329;
+      --ss-primary: #1456f0;
+      --ss-primary-fg: #ffffff;
+      --ss-danger: #f5222d;
+      --ss-radius: 8px;
+      color-scheme: light dark;
+    }
+    /* ── 暗色模式：跟随系统 prefers-color-scheme ── */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ss-bg: #17171a;
+        --ss-fg: #e5e6eb;
+        --ss-muted: #8f959e;
+        --ss-muted-bg: #232324;
+        --ss-border: #333338;
+        --ss-card: #232324;
+        --ss-card-fg: #e5e6eb;
+        --ss-primary: #4080ff;
+        --ss-primary-fg: #ffffff;
+        --ss-danger: #ff5b56;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--ss-bg);
+      color: var(--ss-fg);
+      /* 全面屏安全区：配合 viewport-fit=cover，避免刘海/底部小黑条遮挡内容 */
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      -webkit-font-smoothing: antialiased;
+    }
+    /* 媒体/表格不撑破视口，防止移动端出现横向滚动条 */
+    img, video, canvas, svg { max-width: 100%; height: auto; }
+    table { max-width: 100%; }
+    pre, code { overflow-x: auto; }
+    /* 长单词/长链接自动换行，避免溢出 */
+    body { overflow-wrap: break-word; word-break: break-word; }
+
+    /* ── 触控增强（移动端隐形坑兜底）── */
+    /* 消除移动端点击 300ms 延迟 */
+    button, a, [role="button"], input, select, textarea, label {
+      touch-action: manipulation;
+    }
+    /* 自定义点击高亮，避免默认灰块闪烁 */
+    a, button, [role="button"] { -webkit-tap-highlight-color: rgba(0, 0, 0, 0.05); }
+    /* 🔴 iOS Safari 坑：聚焦 font-size<16px 的输入框会强制放大整页，统一兜底为 16px */
+    input, select, textarea { font-size: 16px; }
+
+    /* 可选居中容器工具类：业务区可直接套 class="ss-container" */
+    .ss-container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+    /* fixed 底部操作条建议加此 class，自动避让全面屏底部安全区 */
+    .ss-safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+  </style><!--pnid:nU71Jq5rBxnxvpIpPkqAer-->
+  <!--pnid:1wtX4UZRqHt4ALD6EeCjnS--><!-- [/SS:HEAD] --><!--pnid:LVn9F0KjOQhnRaoHtO9GFE-->
+
+  <!--pnid:KfpEaPgvl0FDVtBUf3Qm6C--><!-- ============================================================= --><!--pnid:UaAPwaZiMaIPNWJmVMCt7v-->
+  <!--pnid:zzgoJUv52xkAg55RDcz9Ml--><!-- [PAGE:STYLE] 业务区 · AI 生成页面样式                          --><!--pnid:7irCUhCJrBmLvI7QncCAfG-->
+  <!--pnid:d8AbZ7ClmMcAPahIjFRyan--><!-- ============================================================= --><!--pnid:mSA8ASupzOsC9yN5FR4OJc-->
+  <style data-page-node-id="n6wIS1QlL3YcknGo6nXn8E" data-pnid-children="Emh7qNpyOEFcVXflfZpCaU">
+    :root {
+      --ss-primary: #ff5a1f;
+      --ss-primary-fg: #ffffff;
+      --ss-radius: 18px;
+      --ink: #14161a;
+      --ink-2: #4a4f57;
+      --ink-3: #8b919b;
+      --line: #e9ebef;
+      --soft: #f4f5f8;
+      --good: #0a9f6e;
+      --good-bg: #e6f7f0;
+      --warn: #c8870a;
+      --warn-bg: #fdf4dd;
+      --bad: #e5484d;
+      --bad-bg: #fdecec;
+      --hero-a: #ff7a3d;
+      --hero-b: #ff4d2e;
+      --shadow: 0 10px 30px rgba(18, 24, 40, .07);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #f2f3f5;
+        --ink-2: #b8bdc7;
+        --ink-3: #878d98;
+        --line: #2e3036;
+        --soft: #1f2126;
+        --good: #3ddc97;
+        --good-bg: #143327;
+        --warn: #f0b429;
+        --warn-bg: #33290f;
+        --bad: #ff6b6f;
+        --bad-bg: #3a1c1e;
+        --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+      }
+    }
+
+    html, body { background: #f6f7f9; }
+    @media (prefers-color-scheme: dark) {
+      html, body { background: #121317; }
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      line-height: 1.5;
+      font-size: 16px;
+    }
+    button { font: inherit; color: inherit; }
+    input { font: inherit; color: var(--ink); }
+
+    .wrap { width: 100%; max-width: 560px; margin: 0 auto; padding: 0 16px 56px; }
+
+    /* ── 顶部 ── */
+    .hero {
+      margin: 0 -16px 0;
+      padding: 26px 22px 70px;
+      background: linear-gradient(145deg, var(--hero-a), var(--hero-b));
+      border-radius: 0 0 32px 32px;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -60px; top: -70px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .12);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      right: 60px; bottom: -80px;
+      width: 150px; height: 150px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .08);
+    }
+    .hero-kicker {
+      font-size: 13px;
+      letter-spacing: 2px;
+      opacity: .85;
+      font-weight: 600;
+    }
+    .hero-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .hero h1 {
+      margin: 6px 0 6px;
+      font-size: 30px;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: .5px;
+    }
+    .share-tip {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      font-size: 12px;
+      opacity: .9;
+      flex: none;
+      align-self: center;
+      line-height: 1.35;
+    }
+    .share-lead {
+      font-style: normal;
+      font-size: 20px;
+      font-weight: 800;
+      opacity: 1;
+    }
+    .share-sub {
+      font-size: 12px;
+    }
+    .hero p {
+      margin: 0;
+      font-size: 14px;
+      opacity: .9;
+      max-width: 20em;
+    }
+
+    /* ── 模式切换 ── */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--soft);
+      padding: 6px;
+      border-radius: 20px;
+      margin-top: -40px;
+      position: relative;
+      z-index: 2;
+      box-shadow: var(--shadow);
+    }
+    .tabs button {
+      border: 0;
+      background: transparent;
+      border-radius: 15px;
+      min-height: 52px;
+      padding: 8px 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      color: var(--ink-2);
+      transition: background .2s ease, color .2s ease, box-shadow .2s ease;
+    }
+    .tabs button b { font-size: 16px; font-weight: 700; }
+    .tabs button span { font-size: 12px; color: var(--ink-3); }
+    .tabs button.on {
+      background: var(--ss-primary);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(255, 90, 31, .32);
+    }
+    .tabs button.on span { color: rgba(255, 255, 255, .85); }
+
+    /* ── 卡片 ── */
+    .card {
+      background: var(--ss-card);
+      color: var(--ss-card-fg);
+      border-radius: 22px;
+      padding: 18px 16px;
+      margin-top: 14px;
+      box-shadow: var(--shadow);
+    }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .sec-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: .3px;
+    }
+    .sec-title i {
+      display: inline-block;
+      width: 5px; height: 18px;
+      background: var(--ss-primary);
+      border-radius: 3px;
+      margin-right: 8px;
+      vertical-align: -3px;
+    }
+    .sec-sub { font-size: 12px; color: var(--ink-3); }
+
+    /* ── 表单输入 ── */
+    .fields {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .fields { grid-template-columns: 1fr 1fr; }
+    }
+    .field {
+      display: block;
+      background: var(--soft);
+      border: 1.5px solid transparent;
+      border-radius: 15px;
+      padding: 10px 12px 8px;
+      transition: border-color .2s ease, background .2s ease;
+    }
+    .field:focus-within {
+      background: var(--ss-card);
+      border-color: var(--ss-primary);
+    }
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--ink-2);
+      margin-bottom: 2px;
+    }
+    .field label em {
+      font-style: normal;
+      color: var(--ink-3);
+      font-size: 12px;
+    }
+    .field .in-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .field input {
+      width: 100%;
+      min-width: 0;
+      flex: 1;
+      border: 0;
+      background: transparent;
+      outline: none;
+      font-size: 22px;
+      font-weight: 800;
+      padding: 2px 0;
+      color: var(--ink);
+      min-height: 44px;
+    }
+    .field .unit {
+      font-size: 13px;
+      color: var(--ink-3);
+      font-weight: 600;
+      flex: none;
+    }
+    .auto-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ss-primary);
+      background: rgba(255, 90, 31, .12);
+      border-radius: 99px;
+      padding: 1px 7px;
+      margin-left: 6px;
+      vertical-align: 1px;
+    }
+    .field-auto input { color: var(--ss-primary); }
+    .field-hint {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--ink-3);
+      line-height: 1.45;
+    }
+    .field-hint b { color: var(--ss-primary); font-variant-numeric: tabular-nums; }
+
+    /* ── 结果大卡 ── */
+    .result {
+      margin-top: 14px;
+      border-radius: 24px;
+      padding: 20px 18px 18px;
+      color: #fff;
+      background: linear-gradient(150deg, #1e2330, #11131a);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    @media (prefers-color-scheme: dark) {
+      .result { background: linear-gradient(150deg, #2a2e3a, #1b1d24); }
+    }
+    .result::after {
+      content: "";
+      position: absolute;
+      left: -70px; bottom: -90px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: rgba(255, 90, 31, .22);
+      pointer-events: none;
+    }
+    .r-label { font-size: 13px; opacity: .7; }
+    .r-roi {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin: 2px 0 4px;
+      position: relative;
+      z-index: 1;
+    }
+    .r-roi b {
+      font-size: 48px;
+      line-height: 1.1;
+      font-weight: 800;
+      letter-spacing: -1px;
+      font-variant-numeric: tabular-nums;
+    }
+    .r-roi span { font-size: 14px; opacity: .7; }
+    .r-note {
+      font-size: 13px;
+      opacity: .75;
+      position: relative;
+      z-index: 1;
+    }
+    .r-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+      position: relative;
+      z-index: 1;
+    }
+    .r-item {
+      background: rgba(255, 255, 255, .09);
+      border-radius: 16px;
+      padding: 12px;
+    }
+    .r-item span { font-size: 12px; opacity: .7; display: block; }
+    .r-item b {
+      font-size: 26px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      display: block;
+      margin-top: 2px;
+    }
+    .r-item small { font-size: 12px; opacity: .7; font-weight: 500; }
+
+    .verdict {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, .12);
+      position: relative;
+      z-index: 1;
+    }
+    .verdict.good { color: #5ff0b3; }
+    .verdict.warn { color: #ffd166; }
+    .verdict.bad { color: #ff8b8f; }
+
+    /* ── 档位列表 ── */
+    .tier {
+      border-top: 1px solid var(--line);
+      padding: 12px 0 4px;
+    }
+    .tier:first-of-type { border-top: 0; padding-top: 2px; }
+    .tier-name {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+    .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+    .dot.good { background: var(--good); }
+    .dot.warn { background: var(--warn); }
+    .dot.bad { background: var(--bad); }
+    .tier-desc { font-size: 12px; color: var(--ink-3); margin-bottom: 10px; padding-left: 17px; }
+    .tier-rows { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 640px) {
+      .tier-rows { grid-template-columns: 1fr 1fr; }
+    }
+    .trow {
+      display: grid;
+      grid-template-columns: 46px 1fr auto;
+      align-items: center;
+      gap: 10px;
+      background: var(--soft);
+      border-radius: 14px;
+      padding: 10px 12px;
+      min-height: 52px;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: border-color .2s ease, background .2s ease;
+    }
+    .trow:hover { border-color: var(--ss-primary); }
+    .trow .coef {
+      font-size: 19px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .trow .coef small { font-size: 11px; font-weight: 600; color: var(--ink-3); display: block; line-height: 1; }
+    .trow .range {
+      font-size: 12px;
+      color: var(--ink-3);
+      line-height: 1.35;
+    }
+    .trow .range b { color: var(--ink-2); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .trow .pick {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ss-primary);
+      white-space: nowrap;
+    }
+
+    /* ── 出价对比条 ── */
+    .bars { display: grid; gap: 12px; margin-top: 4px; }
+    .bars-head {
+      display: grid;
+      grid-template-columns: 66px 1fr 54px 60px;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--ink-3);
+    }
+    .bars-head span:nth-child(3), .bars-head span:nth-child(4) { text-align: right; }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 66px 1fr 54px 60px;
+      align-items: center;
+      gap: 8px;
+    }
+    .bar-row .bl { font-size: 12px; color: var(--ink-2); font-weight: 600; }
+    .bar-track {
+      position: relative;
+      height: 12px;
+      background: var(--soft);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      border-radius: 99px;
+      background: var(--ss-primary);
+      transition: width .35s ease, background .35s ease;
+    }
+    .bar-fill.low { opacity: .45; }
+    .bar-row .bv {
+      text-align: right;
+      font-size: 15px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .bar-row .bv small { font-size: 11px; font-weight: 600; color: var(--ink-3); margin-left: 1px; }
+    .bar-row .rv {
+      text-align: right;
+      font-size: 15px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--ss-primary);
+    }
+    .bar-row .rv small { font-size: 11px; font-weight: 600; color: var(--ink-3); margin-left: 1px; }
+
+    .std-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .std-box {
+      border-radius: 16px;
+      padding: 12px;
+      background: var(--soft);
+    }
+    .std-box span { font-size: 12px; color: var(--ink-3); display: block; }
+    .std-box b { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .std-box small { display: block; font-size: 12px; color: var(--ink-3); margin-top: 2px; line-height: 1.35; }
+
+    /* ── 通用提示 ── */
+    .tip {
+      font-size: 12.5px;
+      color: var(--ink-3);
+      line-height: 1.6;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line);
+    }
+    .tip b { color: var(--ink-2); }
+
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    .toggle-row p { margin: 0; font-size: 13px; color: var(--ink-3); }
+    .switch {
+      position: relative;
+      width: 50px; height: 30px;
+      flex: none;
+      border-radius: 99px;
+      background: #cfd4dc;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      transition: background .2s ease;
+    }
+    .switch::after {
+      content: "";
+      position: absolute;
+      left: 3px; top: 3px;
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, .18);
+      transition: transform .2s ease;
+    }
+    .switch.on { background: var(--ss-primary); }
+    .switch.on::after { transform: translateX(20px); }
+
+    .manual-box { margin-top: 4px; }
+    .m-row { margin-top: 12px; }
+    .m-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .m-head span { font-size: 13px; color: var(--ink-2); font-weight: 600; }
+    .m-head b { font-size: 15px; font-variant-numeric: tabular-nums; }
+    .m-scroll { display: flex; flex-wrap: wrap; gap: 8px; }
+    .m-chip {
+      flex: none;
+      border: 1.5px solid var(--line);
+      background: var(--ss-card);
+      color: var(--ink-2);
+      border-radius: 99px;
+      min-height: 44px;
+      padding: 0 16px;
+      font-size: 15px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+    }
+    .m-chip.on {
+      border-color: var(--ss-primary);
+      background: var(--ss-primary);
+      color: #fff;
+    }
+    .m-chip.std {
+      border-color: var(--ss-primary);
+      color: var(--ss-primary);
+    }
+    .m-chip.std.on {
+      background: var(--ss-primary);
+      color: #fff;
+    }
+
+    /* ── 出价参数 ── */
+    .param-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .param {
+      border-radius: 16px;
+      padding: 12px;
+      background: var(--soft);
+    }
+    .param span { font-size: 12.5px; color: var(--ink-3); display: block; }
+    .param b { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .param small { display: block; font-size: 12px; color: var(--ink-3); margin-top: 2px; line-height: 1.35; }
+
+    .steps-card summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .steps-card summary::-webkit-details-marker { display: none; }
+    .steps-card summary::after {
+      content: "展开";
+      font-size: 12px;
+      color: var(--ink-3);
+      font-weight: 500;
+    }
+    .steps-card[open] summary::after { content: "收起"; }
+    .steps-card ol {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 13px;
+      color: var(--ink-2);
+      line-height: 1.75;
+    }
+
+    .foot {
+      font-size: 12px;
+      color: var(--ink-3);
+      text-align: center;
+      margin-top: 18px;
+      line-height: 1.6;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 32px;
+      transform: translate(-50%, 20px);
+      background: rgba(20, 22, 26, .9);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s ease, transform .25s ease;
+      z-index: 99;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  </style><!--pnid:5e5IjDTIiM1igzeKOTm5md-->
+  <!--pnid:ylyS0DB0EdMd5C9saGQ52o--><!-- [/PAGE:STYLE] --><!--pnid:m7H7p3aon7xihUqnbSQN17-->
+</head><!--pnid:MGp3EpVGTLDstlFGj7JmTk-->
+<body data-page-node-id="H0108HDX49PFG9jFzavBbz"><!--pnid:IhBBu4waGK1GqTm9lLV0CG-->
+  <!--pnid:A2suXy6FNbmFEVrxoatYBb--><!-- ============================================================= --><!--pnid:1VIqf3vdhQX3wjlhB3mKEC-->
+  <!--pnid:gBg5IUyZfbLFC3QFzH7U1h--><!-- [PAGE:BODY] 业务区 · AI 生成页面结构                           --><!--pnid:qMyB6SFiCqIGftKLK5nBXi-->
+  <!--pnid:jB2EP4bzGykXySKoP7Hlru--><!-- ============================================================= --><!--pnid:X3fMdqCQiaUnp19Wi4jR2l-->
+  <div data-page-node-id="jB9pmAZfPBLEwCn96DfkwC" id="app"><!--pnid:srnawvZ02YlnyyF0tYiGxN-->
+    <div data-page-node-id="YV6K5cTPwhgBVDB4v9oVHb" class="wrap"><!--pnid:KWhUpe4hZgMZKdFBY7XeHA-->
+      <header data-page-node-id="Ie5NI6iGI8EwdUpmNk3YPG" class="hero"><!--pnid:iAH8el5d0QS5YxoB3ZHjdT-->
+        <div data-page-node-id="HOSHl9L4PV2eo0h1MZebpF" class="hero-kicker"><!--pnid:lFD7COinXZe1Fb1oaXWuCm-->磁力金牛 · 出价参考</div><!--pnid:sqDXggpniuxkV8lC0GDCMX-->
+        <div data-page-node-id="soaRivDH7tbinLN7MYMAed" class="hero-title-row"><!--pnid:nB9WHHQOsD7IwwXRhOspxK-->
+          <h1 data-page-node-id="uPQLjz0B6AHK6HwoOaGvmt"><!--pnid:rEn6a6FFlDcnrUrgxcxxEZ-->出价模拟器</h1><!--pnid:MKOEiegCFvi9Q0z7W3yUdn-->
+          <span data-page-node-id="QjbWuTmvvmmI2PQppcRsuS" class="share-tip"><em data-page-node-id="LhDshMaW4GO4CdnZsuI2eJ" class="share-lead"><!--pnid:ADVoVdRUjQgarhcGLj8dnP-->感觉好用，</em><span data-page-node-id="9r31HJGg8U5SP8RWU8pffK" class="share-sub"><!--pnid:vnRXBR0ySmx83ldJcD56hb-->请分享给您的朋友。</span></span><!--pnid:vik0SP6cA55AjzSMEGXxMg-->
+        </div><!--pnid:7eMwRQjzDjobOypZykOeWn-->
+        <p data-page-node-id="dPHeYXGORNEYlaG83YLrEI"><!--pnid:PpbUEQVIBgv5PkgXbMoJmU-->填 4 个数，直接算出盈亏投产比、建议出价（转化目标预设值）和加价区间。</p><!--pnid:nSmErF3DYo6HW5vmrfh9oS-->
+      </header><!--pnid:A323Jvf67dqNhGiuU6m6IG-->
+
+      <div data-page-node-id="pbHAXFCg6RBXlwAiRVS8O7" class="tabs" role="tablist" aria-label="投放模式"><!--pnid:HkRJ2AADru9Ur8lJvDMTjA-->
+        <button data-page-node-id="FKBGpuTExQ4NFfOuIFAijP" type="button" class="" data-mode="self" role="tab" aria-selected="false"><!--pnid:5hvWUTPP3EolHv43QswCEi-->
+          <b data-page-node-id="G8qJUktKDufONiPVKfNKZz"><!--pnid:p6EIntIUv2U44ODuIEBijP-->自营商品</b><span data-page-node-id="XYxbDBd080PjTZ5YhV85N0"><!--pnid:CgwlSm5cUOPykn9e4OndKk-->卖自家的货</span><!--pnid:ymqFcSH1YZAob3dwgFvkTb-->
+        </button><!--pnid:fcEuF9fdstbLMfT2H7MxBv-->
+        <button data-page-node-id="YgwvdV0fdVl9EL93FcrPaF" type="button" data-mode="kol" role="tab" aria-selected="true" class="on"><!--pnid:B0FvZk7CFBHccvARPQkiMg-->
+          <b data-page-node-id="E5s6eDGYu9IMfw7mpPTkgQ"><!--pnid:0g0XOuGAzETRnADlWWgdZW-->达人带货</b><span data-page-node-id="kjragNBXfsQFIkI1waOJyP"><!--pnid:itCANB04CU5M4C6p08xBJ2-->卖好物联盟商品</span><!--pnid:IFx0iXF9QOD8kkkyOfAbly-->
+        </button><!--pnid:Ihm8qklejUB3WAux1O9VNN-->
+      </div><!--pnid:phXEOcFpvzvJW8QHOT3EIR-->
+
+      <section data-page-node-id="bJ2n5tlbMJaPSaicMHCc9g" class="card"><!--pnid:XcipPSvOkbZ1E49iCRtWMw-->
+        <div data-page-node-id="4RqlZ8kDL4OZBERUJkylq8" class="sec-head"><!--pnid:bA3RtYPKkZawpA5LWCQieX-->
+          <div data-page-node-id="9zKYPplOSoegEd3bX960IS" class="sec-title"><i data-page-node-id="SkZecMdETXZvwGPlSf7afY"></i><!--pnid:vPllr9kPpeD6SSNKZQcsRW-->填写基础数据</div><!--pnid:Wc50JQC5EB4RowqCq2KdCY-->
+          <div data-page-node-id="RS1DP1Do9FOaU96HLCLwZM" class="sec-sub"><!--pnid:Rz9dPEQ00LyRvzUAA6x13x-->改动即出结果</div><!--pnid:NmQxxGPsR0iCrcqVdoIzFa-->
+        </div><!--pnid:OqNyonGnhKmrwg12jf4Tib-->
+        <div data-page-node-id="TzJb295flFSl981cQhzO4Z" id="fields" class="fields"><div class="field"><label for="f-price"><span>平均客单价 / 售价</span><em>元</em></label><div class="in-row"><input id="f-price" type="number" inputmode="decimal" step="0.01" min="0" value="19.9"><span class="unit">元</span></div></div><div class="field field-auto"><label for="f-cost"><span>客单成本 / 成本<span class="auto-badge">自动</span></span><em>元</em></label><div class="in-row"><input id="f-cost" type="number" inputmode="decimal" step="0.01" min="0" value="15.92" readonly=""><span class="unit">元</span></div><div class="field-hint">由「售价 − 佣金」自动计算</div></div><div class="field"><label for="f-commission"><span>佣金比</span><em>%</em></label><div class="in-row"><input id="f-commission" type="number" inputmode="decimal" step="0.01" min="0" value="20"><span class="unit">%</span></div><div class="field-hint" id="hint-commission">佣金金额 = 售价 × 佣金比 ≈ <b>3.98</b> 元</div></div><div class="field"><label for="f-platFee"><span>平台佣金扣点</span><em>%</em></label><div class="in-row"><input id="f-platFee" type="number" inputmode="decimal" step="0.01" min="0" value="15"><span class="unit">%</span></div><div class="field-hint" id="hint-platFee">扣点金额 = 佣金 × 扣点 ≈ <b>0.597</b> 元</div></div><div class="field"><label for="f-returnRate"><span>平均退货率</span><em>%</em></label><div class="in-row"><input id="f-returnRate" type="number" inputmode="decimal" step="0.01" min="0" value="10"><span class="unit">%</span></div></div></div><!--pnid:DT5zp5v6mrELPB9fqWVvZB-->
+      </section><!--pnid:QDByiMbu4tZUhEPNLL8KdH-->
+
+      <section data-page-node-id="DZFAm6Stj5hejQUaNHMtHi" class="result" aria-live="polite"><!--pnid:wrpaI8xagGVRdH1maI8nHD-->
+        <div data-page-node-id="FkfQ16mzR6OiulEEAa4fXe" class="r-label"><!--pnid:ocElEFcJod5AaxXcdVuBKP-->盈亏投产比（含退货 / 扣点 / 运费险）</div><!--pnid:eplEKxMNyvd8EvW3fVU99T-->
+        <div data-page-node-id="FaK4xLBIne1h5Zje0iVOKe" class="r-roi"><b data-page-node-id="bdAGAUTHJLLF27kAAOIUL4" id="rBreakeven">6.53</b><span data-page-node-id="pMChg68ZYQmg4Xj6fJGaDu"><!--pnid:jeWaWqBp3AuGWCo6DTO8WB-->ROI</span></div><!--pnid:XlrC5IruDtwJWcJdg33aKx-->
+        <div data-page-node-id="bKI6MnO1VFe3SXPt95sdw2" id="rMargin" class="r-note">每卖一单，扣完货品成本与平台费用，约剩 3.05 元用于投放</div><!--pnid:b1GQ1Uk4x8I5o7kpDWyv05-->
+        <div data-page-node-id="CKnHOLaNm1AeMeGm1xZf0G" class="r-grid"><!--pnid:ONNC9PGEWG5h2D4i9U3Wpm-->
+          <div data-page-node-id="qTw8TYbH0CMfqNR1ltRVEY" class="r-item"><!--pnid:57M6ZGbgg0tnFqVYoI7j3j-->
+            <span data-page-node-id="iXjbnhHE2GPeC3QOnXxGAO"><!--pnid:9PKYTDpfgWlsgF6NU0WsRZ-->建议预设 ROI数值</span><!--pnid:m5wkEvR6mh4J9JqPaOIz8V-->
+            <b data-page-node-id="sncEPB4XhJyG9P3RpoYvN5" id="rSuggest">6.38~7.35</b><!--pnid:7l2B8BETnqDQKq7lBmLpEw-->
+            <small data-page-node-id="9YRqhxTaBzyxmP1HvXrWnC" id="rSuggestRange">建议在 6.38 以上</small><!--pnid:EzgqF9Pvt1aUh1G7cjkz66-->
+          </div><!--pnid:UADvHWUI6GEFnqxPetfwIf-->
+          <div data-page-node-id="MkwKUIykAMeLBbVgGLp27k" class="r-item"><!--pnid:OxDuIs2XYrVNgaJRE1rfxn-->
+            <span data-page-node-id="37w6CWugCpAX0oqKOmo6Fc"><!--pnid:WotDT7v9qWLElSHUOyt0Au-->商品购买参考出价</span><!--pnid:jwylY04ubnfUoT2cHRhNSR-->
+            <b data-page-node-id="L7sQ6DMXlskGAsCcBjuSvc" id="rBid">2.44</b><!--pnid:s8TWtkQwSB2kxYqo6W7On0-->
+            <small data-page-node-id="aOPREDbllPACImeCbDNkPQ"><!--pnid:xflv4oIloKL07CJukDRWSL-->元</small><!--pnid:9dYykFhyRH3XN4xHScwX6J-->
+          </div><!--pnid:AXF0JgeTB9fgeEiqv85Zgx-->
+        </div><!--pnid:QSfeeGtoRHX7fuBFbvyJs3-->
+        <div data-page-node-id="0fEB6yqhfnpIBubfdIwhvA" class="verdict good" id="verdict">● 投产友好区，放量前可先小步试</div><!--pnid:Vd8CDpqus9n1D6Xg2pxuSg-->
+      </section><!--pnid:5fRrtdlin3kewH1nzWB8Hr-->
+
+      <section data-page-node-id="YAe4tqjz4gTKsuPUbcNMFR" class="card"><!--pnid:cD4IAffSTEooQhU7mzY3Bx-->
+        <div data-page-node-id="TRfIoEPP1rcvnwsIzu5hpU" class="sec-head"><!--pnid:mjnMn9EqGNncFZZf0Qjdit-->
+          <div data-page-node-id="QBCn9AQWDm2oXSBFABdHu1" class="sec-title"><i data-page-node-id="0SZI5TPoi7bFMVtUrTvFcw"></i><!--pnid:3tHrJOQbAbp4DNbn8GOdbH-->ROI 系数参考档位</div><!--pnid:RNSXaFXgIK1U5NKh2WKXPB-->
+          <div data-page-node-id="HuaZ8wcBGMGv5m3ACWpYAB" class="sec-sub"><!--pnid:DORyDTNAWoLbH5y4pfVj7L-->点一档，写入手动测试</div><!--pnid:aiACnPxBsv21HUsuvIgoiz-->
+        </div><!--pnid:QfCQ5ehrovEfntk16xKvrL-->
+        <div data-page-node-id="wthacNLAdTKJ4PuuDqIAXj" id="tiers"><div class="tier"><div class="tier-name"><span class="dot good"></span>利好的出价</div><div class="tier-desc">只要不跑飞，就能赚钱</div><div class="tier-rows"><div class="trow" data-coef="8.28"><div class="coef">8.28<small>系数</small></div><div class="range">ROI 范围 <b>6.62 ~ 9.93</b><br>建议出价 164.77 元</div><div class="pick">试试 ›</div></div><div class="trow" data-coef="7.82"><div class="coef">7.82<small>系数</small></div><div class="range">ROI 范围 <b>6.25 ~ 9.38</b><br>建议出价 155.62 元</div><div class="pick">试试 ›</div></div><div class="trow" data-coef="7.35"><div class="coef">7.35<small>系数</small></div><div class="range">ROI 范围 <b>5.88 ~ 8.81</b><br>建议出价 146.26 元</div><div class="pick">试试 ›</div></div></div></div><div class="tier"><div class="tier-name"><span class="dot warn"></span>博弈的出价</div><div class="tier-desc">正常跑量，在盈利与亏损之间徘徊</div><div class="tier-rows"><div class="trow" data-coef="6.85"><div class="coef">6.85<small>系数</small></div><div class="range">ROI 范围 <b>5.48 ~ 8.21</b><br>建议出价 136.31 元</div><div class="pick">试试 ›</div></div><div class="trow" data-coef="6.38"><div class="coef">6.38<small>系数</small></div><div class="range">ROI 范围 <b>5.1 ~ 7.65</b><br>建议出价 126.96 元</div><div class="pick">试试 ›</div></div><div class="trow" data-coef="5.91"><div class="coef">5.91<small>系数</small></div><div class="range">ROI 范围 <b>4.72 ~ 7.09</b><br>建议出价 117.61 元</div><div class="pick">试试 ›</div></div></div></div><div class="tier"><div class="tier-name"><span class="dot bad"></span>容易亏损的出价</div><div class="tier-desc">出价偏低、ROI 虚高，难拿到量</div><div class="tier-rows"><div class="trow" data-coef="5.44"><div class="coef">5.44<small>系数</small></div><div class="range">ROI 范围 <b>4.35 ~ 6.52</b><br>建议出价 108.26 元</div><div class="pick">试试 ›</div></div><div class="trow" data-coef="4.96"><div class="coef">4.96<small>系数</small></div><div class="range">ROI 范围 <b>3.96 ~ 5.95</b><br>建议出价 98.70 元</div><div class="pick">试试 ›</div></div></div></div></div><!--pnid:grOXB4SafCimyAbF6BBXLD-->
+        <div data-page-node-id="F8hRJVtTo6fLUSy18rkXT2" class="tip"><!--pnid:DWo0YKt9HjKhYDmgCYHFv9-->ROI 系数越低 → 出价越高；系数越高 → 出价越低，但可能抢不到曝光。系统在「成本保护」下会在标准值 ±20% 内浮动。</div><!--pnid:03NJ7WQiVkWyh5PVCLhMYb-->
+      </section><!--pnid:mcEPuQC8cJgnMcASfuh0I4-->
+
+      <section data-page-node-id="P93FgrAeyTxFLemmiGZvMA" class="card"><!--pnid:gOEaJiVyoRAoSFa5KIgJZM-->
+        <div data-page-node-id="4ppBJkR2sMAT9ZGLfU4AUc" class="sec-head"><!--pnid:emAmuQG2F50u0R5yZXIazX-->
+          <div data-page-node-id="0LeclNilvLgnhp8YvBB5n2" class="sec-title"><i data-page-node-id="SiQ4DLhYngP9BXkENQYns4"></i><!--pnid:gLDnsxUDppPG0h8CKGeFGc-->标准出价对比</div><!--pnid:dzWVjoa7Xq1BSiok82ft2w-->
+        </div><!--pnid:oDlAy5iGDXX6Zgb0MF6T5x-->
+        <div data-page-node-id="uedrjSqQNr7dphtDPIjLfM" id="bars" class="bars"><div class="bars-head"><span>档位</span><span>出价对比</span><span>出价 / 元</span><span>卖货ROI<br>出价参值</span></div><div class="bar-row"><div class="bl">降价 20%</div><div class="bar-track"><div class="bar-fill low" style="width:66.7%"></div></div><div class="bv">1.95<small>元</small></div><div class="rv">10.19</div></div><div class="bar-row"><div class="bl">降价 10%</div><div class="bar-track"><div class="bar-fill low" style="width:75.0%"></div></div><div class="bv">2.19<small>元</small></div><div class="rv">9.06</div></div><div class="bar-row"><div class="bl">标准出价</div><div class="bar-track"><div class="bar-fill " style="width:83.3%"></div></div><div class="bv">2.44<small>元</small></div><div class="rv">8.16</div></div><div class="bar-row"><div class="bl">提价 10%</div><div class="bar-track"><div class="bar-fill " style="width:91.7%"></div></div><div class="bv">2.68<small>元</small></div><div class="rv">7.41</div></div><div class="bar-row"><div class="bl">提价 20%</div><div class="bar-track"><div class="bar-fill " style="width:100.0%"></div></div><div class="bv">2.93<small>元</small></div><div class="rv">6.80</div></div></div><!--pnid:D5o1lTVUOF6irhtQ1oPbmF-->
+        <div data-page-node-id="a92gMIHnC5WQyjIUzUc8oI" class="std-grid" id="stdGrid"><div class="std-box"><span>商品购买 · 标准出价</span><b>2.44</b><small>元</small></div><div class="std-box"><span>卖货 ROI · 标准值</span><b>8.16</b><small>预设目标投产比</small></div></div><!--pnid:kWFlelBNZVy4jsa1EFQsUA-->
+        <div data-page-node-id="Ov6uad0UZxcswNgwZC8Ps7" class="tip"><!--pnid:l4eCDzrIjba6q7OiPdrm7q-->商品购买参考出价 = 售价 ÷ 卖货 ROI 标准值，已预留系统下浮 20% 的安全垫（下浮后正好回到盈亏投产比）。加价/降价在此基准上按 ±10%、±20% 浮动。卖货 ROI 出价参值为该出价档位对应的预设投产比，出价越低参值越高。</div><!--pnid:5LYKp3xdP0Cb9pv8AXgDtQ-->
+      </section><!--pnid:Qjt0pnYW0cVNAGnevgvkm0-->
+
+      <section data-page-node-id="IP2cafnmSFdqkElhh9KkHm" class="card"><!--pnid:bxp2IekPGGfliCIgWteYFd-->
+        <div data-page-node-id="eVfdac8n7VCwetC49Gd0hf" class="toggle-row"><!--pnid:QK8pD3u5Jw4FgcDMWrpgCF-->
+          <p data-page-node-id="Jp4SOBSfVeHFCWQQWbcopg"><!--pnid:Kn1etmkfOU0QI0vmQcBH4P-->手动测试：输入自己的 ROI 系数，看实际投产 ROI 范围</p><!--pnid:i282DufQdHketgEK6wvEQU-->
+          <button data-page-node-id="OFwd7Bm7K2FZQjoRBx9ow0" type="button" class="switch" id="manualSwitch" aria-label="手动测试开关"></button><!--pnid:BsFBWLsxF0S7HDFsCceOsd-->
+        </div><!--pnid:Q5Fs6s95CvC6BU9JoydQqH-->
+        <div data-page-node-id="5Xe7MmjygP9BFhl4CAiLiU" class="manual-box" id="manualBox" style="display: none;"></div><!--pnid:FAfjm4HJKPGyZa5dHi9quG-->
+      </section><!--pnid:bqEZ5fpDFgsWtxqQtgxUdS-->
+
+      <section data-page-node-id="QjGXUCaWouGr8mohC5iSEB" class="card"><!--pnid:0IvpG0FTY0KmZnMqUIXRKz-->
+        <div data-page-node-id="k5E3K4SqFLtPWNpCBfY29A" class="sec-head"><!--pnid:RJ4ASpWk6ZDBbWRzPnHE5a-->
+          <div data-page-node-id="jI0GBKJQun04qP3Q2CxDwT" class="sec-title"><i data-page-node-id="WaFRKtll7VJln2CIvcKqQf"></i><!--pnid:mbGh4lKychXjh2XyrhBpjt-->怎么用这些数</div><!--pnid:5xiMw75GTLCTCTrXspD5jd-->
+        </div><!--pnid:YoDiAo7ZtlIyeuNBomVvPM-->
+        <details data-page-node-id="09wpeK1HqtcmhMhbWIMP4E" class="steps-card"><!--pnid:DJR2KhEzKfXuxZZF9iW9th-->
+          <summary data-page-node-id="AAd1l0PWEwEcFki9DlZvKc"><!--pnid:usn3092ph4rK86o5cAfqCP-->展开查看操作步骤</summary><!--pnid:vb1665HAnFmjvNWELA6Tqz-->
+          <ol data-page-node-id="EbFhyP5zt6ntCDCgJq13nV"><!--pnid:qkXJNtgvmSjIM3sscQmkHk-->
+            <li data-page-node-id="ciibQ2QjFBTKR2tcyapoqG"><!--pnid:t7Qew65pVMq19R5C8F0C1k-->先在「自营商品 / 达人带货」里选对模式，填入你的售价、成本、退货率等基础数据。</li><!--pnid:u3MMGYaiWXtcxnrPMSctaK-->
+            <li data-page-node-id="2XCf0Q3RHWKjaMwIFloHip"><!--pnid:pGcqd32CgEnwCRONxF4hto-->看「盈亏投产比」——低于这个 ROI 就会亏钱。</li><!--pnid:BQiPK3GUfRBexudpug7INa-->
+            <li data-page-node-id="XGUi8liTjAcMUk5g3yhG8M"><!--pnid:Fqc0gBYCdGPC017n3gcfoD-->在「建议预设 ROI数值」区间里选一个值填入磁力金牛「卖货 ROI」目标。</li><!--pnid:e7Hqwv9yrcaUoOBnAStIY8-->
+            <li data-page-node-id="271u6I2BePrjYGKaHddGwV"><!--pnid:vEU2Km1bcCTc21j9XIP7Tb-->若想放量，把 ROI 系数往下调一档（出价更高）；若优先保投产，往上调一档。</li><!--pnid:sUBweOrVWHAamrHf8Ts8An-->
+            <li data-page-node-id="lHmgbUCMq1zzHW2I05QQWf"><!--pnid:LQjYVGpZrklaRoTyik5VNF-->手动测试可填任意系数，查看实际产出 ROI 的浮动范围。</li><!--pnid:riWsQ0pIuisynoX2De5ByX-->
+            <li data-page-node-id="v9IlyJjZ1Eg3mzRLU7SecJ"><!--pnid:YeNAlrHdtfMfm8tbKYE1jP-->加入交流群，何平微信号：<b data-page-node-id="bnRAuXwZcXHenOBHEW5eHl"><!--pnid:FLGsB9C9zRdJncJS5Rx0CZ-->hp698700</b><!--pnid:7fSev47aHq0Qoytqc0InvF-->（先加好友，后拉你入群）。</li><!--pnid:aAnq4RqQAIm0pNUxekzqCC-->
+          </ol><!--pnid:Ufuq4ArAj526jO0dCLrhvE-->
+        </details><!--pnid:f5lwVkOOoyTHO7ZQ9CnSJ8-->
+        <div data-page-node-id="oc1UPrbueD4OXWsnL6eryC" class="tip"><!--pnid:nIPuU1DRAaIGB4dW6do08z-->本工具估算结果仅供参考，实际投放受流量、竞争、时段影响，请小预算测试后再放大。</div><!--pnid:2zChW02ht5X2covour0gLh-->
+      </section><!--pnid:q7cuBWCXOfCS0BXNMCeTe8-->
+
+      <div data-page-node-id="5lh96EMXJUdqc83NguwSdh" class="foot"><!--pnid:WiABZRE8frH2SI2VWMC9rQ-->磁力金牛出价模拟器『由何平·创编』· 移动版</div><!--pnid:jvRFxMYOTHxSfkZylBuCHT-->
+    </div><!--pnid:6HqLGJgx8UhuowAS83clCm-->
+    <div data-page-node-id="oOSej7yUBbGXT61wW5ROiz" class="toast" id="toast"></div><!--pnid:cEVHkjPljWU5PJgtfhhdTU-->
+  </div><!--pnid:3FnVf1TGZz17kzitu2Bijf-->
+  <!--pnid:OzPfN4Hh6DHJp0cVX93MxI--><!-- [/PAGE:BODY] --><!--pnid:Ufe0c8We07KV0wMgjWSJ5M-->
+
+  <!--pnid:FgaaaugCXzyWl3cleESIzI--><!-- ============================================================= --><!--pnid:Gu5M8HI6Z6BwMXg90jVfjm-->
+  <!--pnid:Jiy6TKSh2fMjasLEC2i0hb--><!-- [SS:DATA] 自动生成区 · 由 html-scaffold 产出，勿手改          --><!--pnid:oTyEoUZP3lgTHZfjuA7XMJ-->
+  <!--pnid:vVCo9YAqlndZC2gNbXAXJ3--><!-- 声明本页用到的子表 TABLE_ID 与字段结构 FIELDS。                 --><!--pnid:eIkGSWpXTwzf0dqQxOUOuH-->
+  <!--pnid:yFDMpt0rhTN330zfbOKKUx--><!-- ============================================================= --><!--pnid:BvH38lf0tMr5R4i1o3hXVS-->
+  <script data-page-node-id="2BbfjxHFCH6yzGw5Hq1dCU" data-pnid-children="gcLPnn7KIE8qi9TzIt9yz4" id="ss-page-data" type="application/json">
+  {
+    "tables": []
+  }
+  </script><!--pnid:YGt5QEzqtDCyXJHWa2fj8L-->
+  <!--pnid:KxggH5u1WInOyikbofRBfg--><!-- [/SS:DATA] --><!--pnid:DoTXDgCmSfLGbVOlfijCiF-->
+
+  <!--pnid:5LZIdOnnwGtOVSYpyEEHAC--><!-- ============================================================= --><!--pnid:oildBjawkpY5Eo0KI1ARwW-->
+  <!--pnid:0Xq25URqdXeyWetkN32NXP--><!-- [PAGE:SCRIPT] 业务区 · AI 生成 UI 渲染 + 事件绑定              --><!--pnid:zMxu72MANFF6QzGwbeQmQj-->
+  <!--pnid:iofUZqfsY1XONBoX55v2Sq--><!-- ⛔ 数据读写只调 tableData.*（来自 ss-data-layer），禁止直接碰   --><!--pnid:TvNofhFDXURY4JK9WMQVJb-->
+  <!--pnid:tDyrCHGosMclZaI0KtflLl--><!--    SmartsheetRuntime；字段名必须逐字命中 [SS:DATA] 的 FIELDS。 --><!--pnid:y1GXqo6FPvSfHt60tRMSzL-->
+  <!--pnid:pOkjYHdiLLeSGmrqfyETcd--><!-- ============================================================= --><!--pnid:ISdtnWXYV3ocLVlIiZLym8-->
+  <script data-page-node-id="BYTxIFU8KSdTF13rU3DbG7" data-pnid-children="sJQvL5m5xUw3Jq78aGSZZ2">
+  (function () {
+    'use strict';
+
+    var MODES = {
+      self: {
+        key: 'self',
+        name: '自营商品',
+        fields: [
+          { key: 'price', label: '平均客单价 / 售价', unit: '元', def: 79.9, step: 0.01 },
+          { key: 'cost', label: '客单成本 / 成本', unit: '元', def: 32, step: 0.01 },
+          { key: 'freight', label: '快递费', unit: '元/单', def: 3.5, step: 0.01 },
+          { key: 'insure', label: '运费险', unit: '元/单', def: 1.5, step: 0.01 },
+          { key: 'returnRate', label: '平均退货率', unit: '%', def: 30, step: 0.01 },
+          { key: 'platFee', label: '平台扣点', unit: '%', def: 5, step: 0.01 }
+        ]
+      },
+      kol: {
+        key: 'kol',
+        name: '达人带货',
+        fields: [
+          { key: 'price', label: '平均客单价 / 售价', unit: '元', def: 19.9, step: 0.01 },
+          { key: 'cost', label: '客单成本 / 成本', unit: '元', def: 15.92, step: 0.01, auto: 'cost' },
+          { key: 'commission', label: '佣金比', unit: '%', def: 20, step: 0.01, hint: '佣金金额' },
+          { key: 'platFee', label: '平台佣金扣点', unit: '%', def: 15, step: 0.01, hint: '扣点金额' },
+          { key: 'returnRate', label: '平均退货率', unit: '%', def: 10, step: 0.01 }
+        ]
+      }
+    };
+
+    var state = { mode: 'self', vals: {}, manualOn: false, manual: null };
+
+    function trunc(n, d) {
+      var p = Math.pow(10, d || 0);
+      return Math.trunc(n * p) / p;
+    }
+    function num(v) {
+      var n = parseFloat(v);
+      return isNaN(n) ? 0 : n;
+    }
+    function fmt2(n) { return (Math.round(n * 100) / 100).toFixed(2); }
+
+    function initVals(mode) {
+      var m = MODES[mode];
+      state.vals[mode] = {};
+      m.fields.forEach(function (f) { state.vals[mode][f.key] = f.def; });
+    }
+    initVals('self');
+    initVals('kol');
+
+    /* ── 计算核心（口径与源表一致） ── */
+    function compute(mode, v) {
+      var price = num(v.price), cost = num(v.cost), rr = num(v.returnRate) / 100, pf = num(v.platFee) / 100;
+      var res = { price: price, cost: cost };
+      if (mode === 'self') {
+        var freight = num(v.freight), insure = num(v.insure);
+        res.freight = freight; res.insure = insure;
+        res.perOrderCost = cost + freight + insure;
+        res.breakevenNoReturn = trunc(price / (price - cost - freight - insure - price * pf), 2);
+        res.breakeven = trunc(res.breakevenNoReturn / (1 - rr), 2);
+      } else {
+        var commission = num(v.commission) / 100;
+        var afterPlat = price * (1 - commission) * (1 - pf);
+        res.commissionAmt = price * commission;
+        res.commissionAfterPlat = afterPlat;
+        res.breakevenNoReturn = trunc(price / (price - cost - res.commissionAmt * pf), 2);
+        res.breakeven = trunc(res.breakevenNoReturn / (1 - rr), 2);
+      }
+      if (!(res.breakeven > 0) || !isFinite(res.breakeven)) res.breakeven = 0;
+
+      /* 系数表口径与源表一致：以「不含退货」的盈亏 ROI 为基点
+         H13 = 不含退货ROI / 0.8（标准档），H17 = 含退货ROI（亏损档），中间按 1/4 等分 */
+      /* 系数表口径与源表一致：
+         D13 = TRUNC(TRUNC(不含退货ROI,2)/0.8, 2) —— 标准（利好）档
+         D17 = TRUNC(TRUNC(含退货ROI,2)/1.2, 2)  —— 亏损档
+         中间 / 两端按 (D17-D13)/4 等距铺开，共 8 档 */
+      /* 系数档位（口径同源表）：
+         H13 = TRUNC(G13/0.8)，其中 G13 = TRUNC(不含退货盈亏ROI) —— 利好档（D13）
+         H17 = TRUNC(I17/1.2)，其中 I17 = TRUNC(含退货盈亏ROI)   —— 亏损档（D17）
+         两档之间 / 两端按 (H17-H13)/4 等距铺开，共 8 档 */
+      var G13 = trunc(res.breakevenNoReturn, 2);
+      var H13 = trunc(G13 / 0.8, 2);
+      var I17 = trunc(res.breakeven, 2);
+      var H17 = trunc(I17 / 1.2, 2);
+      var d1 = (H17 - H13) / 4;
+      var H12 = trunc(H13 - d1, 2);
+      var H11 = trunc(H12 - d1, 2);
+      var H16 = trunc(H17 - d1, 2);
+      var H15 = trunc(H16 - d1, 2);
+      var H14 = trunc(H15 - d1, 2);
+      var H18 = trunc(H17 + d1, 2);
+      var arr = [H11, H12, H13, H14, H15, H16, H17, H18];
+      res.coefs = arr.map(function (x) {
+        return trunc(x, 2);
+      });
+      res.suggestLow = res.coefs[4];
+      res.suggestHigh = res.coefs[2];
+      res.stdRoi = trunc((res.breakeven / 0.8), 2);
+      return res;
+    }
+
+    /* ── 达人带货派生值：客单成本 / 佣金金额 / 扣点金额 ── */
+    function kolDerived() {
+      var v = state.vals.kol;
+      var price = num(v.price);
+      var commission = num(v.commission) / 100;
+      var platFee = num(v.platFee) / 100;
+      var commissionAmt = price * commission;              // 售价 × 佣金比
+      return {
+        commissionAmt: commissionAmt,
+        cost: Math.round((price - commissionAmt) * 100) / 100,  // 客单成本 = 售价 − 佣金（四舍五入，避免浮点截断误差）
+        platAmt: trunc(commissionAmt * platFee, 4)         // 扣点金额 = 佣金 × 扣点
+      };
+    }
+    function syncDerived() {
+      if (state.mode !== 'kol') return;
+      var d = kolDerived();
+      state.vals.kol.cost = d.cost;
+      var costInput = document.getElementById('f-cost');
+      if (costInput) costInput.value = d.cost;
+      var hc = document.getElementById('hint-commission');
+      if (hc) hc.innerHTML = '佣金金额 = 售价 × 佣金比 ≈ <b>' + (Math.round(d.commissionAmt * 100 + 1e-9) / 100).toFixed(2) + '</b> 元';
+      var hp = document.getElementById('hint-platFee');
+      if (hp) hp.innerHTML = '扣点金额 = 佣金 × 扣点 ≈ <b>' + d.platAmt.toFixed(3) + '</b> 元';
+    }
+
+    /* ── 渲染表单 ── */
+    var fieldsEl = document.getElementById('fields');
+    function renderFields() {
+      var m = MODES[state.mode];
+      fieldsEl.innerHTML = m.fields.map(function (f) {
+        var isAuto = !!f.auto;
+        var badge = isAuto ? '<span class="auto-badge">自动</span>' : '';
+        var hint = '';
+        if (f.hint === '佣金金额') hint = '<div class="field-hint" id="hint-commission">佣金金额 = 售价 × 佣金比 ≈ <b>--</b> 元</div>';
+        else if (f.hint === '扣点金额') hint = '<div class="field-hint" id="hint-platFee">扣点金额 = 佣金 × 扣点 ≈ <b>--</b> 元</div>';
+        else if (isAuto) hint = '<div class="field-hint">由「售价 − 佣金」自动计算</div>';
+        return '<div class="field' + (isAuto ? ' field-auto' : '') + '">' +
+          '<label for="f-' + f.key + '"><span>' + f.label + badge + '</span><em>' + f.unit + '</em></label>' +
+          '<div class="in-row">' +
+          '<input id="f-' + f.key + '" type="number" inputmode="decimal" step="' + f.step + '" min="0" value="' + state.vals[state.mode][f.key] + '"' + (isAuto ? ' readonly' : '') + ' />' +
+          '<span class="unit">' + f.unit + '</span>' +
+          '</div>' + hint + '</div>';
+      }).join('');
+      fieldsEl.querySelectorAll('input').forEach(function (inp) {
+        if (inp.readOnly) return;
+        inp.addEventListener('input', function () {
+          var k = inp.id.replace('f-', '');
+          var n = parseFloat(inp.value);
+          // 只拦截负数：输入中出现的空串 / "." / "3." 等中间态不回写，避免打断小数录入
+          if (!isNaN(n) && n < 0) { inp.value = '0'; n = 0; }
+          state.vals[state.mode][k] = isNaN(n) ? 0 : n;
+          syncDerived();
+          update();
+        });
+        // 失焦时规范为保留两位小数（比例 3.35 可正常录入）
+        inp.addEventListener('blur', function () {
+          var k = inp.id.replace('f-', '');
+          var n = parseFloat(inp.value);
+          if (isNaN(n) || n < 0) n = 0;
+          n = Math.round(n * 100) / 100;
+          inp.value = n;
+          state.vals[state.mode][k] = n;
+          syncDerived();
+          update();
+        });
+      });
+      syncDerived();
+    }
+
+    function update() {
+      var v = state.vals[state.mode];
+      var r = compute(state.mode, v);
+      var be = r.breakeven;
+
+      document.getElementById('rBreakeven').textContent = be ? fmt2(be) : '--';
+      document.getElementById('rSuggest').textContent = be ? r.suggestLow + '~' + r.suggestHigh : '--';
+      document.getElementById('rSuggestRange').textContent = be ? '建议在 ' + r.suggestLow + ' 以上' : '请填写基础数据';
+      document.getElementById('rBid').textContent = be ? fmt2(r.price / r.stdRoi) : '--';
+
+      var vd = document.getElementById('verdict');
+      if (!be) {
+        vd.className = 'verdict'; vd.textContent = '请填写完整的售价与成本';
+        document.getElementById('rMargin').textContent = '—';
+      } else {
+        // 每单可用于投放的金额 = 售价 / 盈亏投产比（即售价减去当前显示的数值）
+        var profit = r.price / be;
+        document.getElementById('rMargin').textContent = '每卖一单，扣完货品成本与平台费用，约剩 ' + fmt2(profit) + ' 元用于投放';
+        if (r.stdRoi >= r.suggestHigh) { vd.className = 'verdict good'; vd.textContent = '● 投产友好区，放量前可先小步试'; }
+        else if (r.stdRoi >= be) { vd.className = 'verdict warn'; vd.textContent = '● 接近盈亏线，注意控制出价'; }
+        else { vd.className = 'verdict bad'; vd.textContent = '● 低于盈亏投产比，容易亏损'; }
+      }
+
+      /* 档位 */
+      var tiers = [
+        { name: '利好的出价', desc: '只要不跑飞，就能赚钱', color: 'good', idx: [0, 1, 2] },
+        { name: '博弈的出价', desc: '正常跑量，在盈利与亏损之间徘徊', color: 'warn', idx: [3, 4, 5] },
+        { name: '容易亏损的出价', desc: '出价偏低、ROI 虚高，难拿到量', color: 'bad', idx: [6, 7] }
+      ];
+      var tiersEl = document.getElementById('tiers');
+      if (!be) { tiersEl.innerHTML = '<div class="tip">填写售价与成本后，这里会给出 8 档 ROI 系数参考。</div>'; }
+      else {
+        tiersEl.innerHTML = tiers.map(function (t) {
+          return '<div class="tier">' +
+            '<div class="tier-name"><span class="dot ' + t.color + '"></span>' + t.name + '</div>' +
+            '<div class="tier-desc">' + t.desc + '</div>' +
+            '<div class="tier-rows">' + t.idx.map(function (i) {
+              var c = r.coefs[i];
+              return '<div class="trow" data-coef="' + c + '">' +
+                '<div class="coef">' + c.toFixed(2) + '<small>系数</small></div>' +
+                '<div class="range">ROI 范围 <b>' + trunc(c * .8, 2) + ' ~ ' + trunc(c * 1.2, 2) + '</b><br/>建议出价 '+ fmt2(r.price * c) + ' 元</div>' +
+                '<div class="pick">试试 ›</div>' +
+                '</div>';
+            }).join('') + '</div></div>';
+        }).join('');
+        tiersEl.querySelectorAll('.trow').forEach(function (row) {
+          row.addEventListener('click', function () {
+            var c = num(row.getAttribute('data-coef'));
+            state.manualOn = true;
+            state.manual = c;
+            document.querySelector('.switch').classList.add('on');
+            document.getElementById('manualBox').style.display = '';
+            renderManual();
+            toast('已填入系数 ' + c.toFixed(2));
+            document.querySelector('.switch').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          });
+        });
+      }
+
+      /* 对比条 */
+      var barsEl = document.getElementById('bars');
+      var std = document.getElementById('stdGrid');
+      if (!be) {
+        barsEl.innerHTML = '';
+        std.innerHTML = '<div class="tip" style="border:0;padding:0;margin:0">填写售价后显示标准出价与各档位对比。</div>';
+      } else {
+        var baseBid = trunc(r.price / r.stdRoi, 4);
+        // 出价与 ROI 成反比：出价越低 → 卖货 ROI 参值越高
+        var rows = [
+          { label: '降价 20%', val: trunc(baseBid * .8, 4), roi: trunc(r.stdRoi / .8, 2), cls: 'low' },
+          { label: '降价 10%', val: trunc(baseBid * .9, 4), roi: trunc(r.stdRoi / .9, 2), cls: 'low' },
+          { label: '标准出价', val: baseBid, roi: r.stdRoi, cls: '' },
+          { label: '提价 10%', val: trunc(baseBid * 1.1, 4), roi: trunc(r.stdRoi / 1.1, 2), cls: '' },
+          { label: '提价 20%', val: trunc(baseBid * 1.2, 4), roi: trunc(r.stdRoi / 1.2, 2), cls: '' }
+        ];
+        var max = rows[4].val || 1;
+        var head = '<div class="bars-head">' +
+          '<span>档位</span>' +
+          '<span>出价对比</span>' +
+          '<span>出价 / 元</span>' +
+          '<span>卖货ROI<br>出价参值</span>' +
+          '</div>';
+        barsEl.innerHTML = head + rows.map(function (x) {
+          return '<div class="bar-row">' +
+            '<div class="bl">' + x.label + '</div>' +
+            '<div class="bar-track"><div class="bar-fill ' + x.cls + '" style="width:' + (x.val / max * 100).toFixed(1) + '%"></div></div>' +
+            '<div class="bv">' + x.val.toFixed(2) + '<small>元</small></div>' +
+            '<div class="rv">' + x.roi.toFixed(2) + '</div>' +
+            '</div>';
+        }).join('');
+        std.innerHTML =
+          '<div class="std-box"><span>商品购买 · 标准出价</span><b>' + baseBid.toFixed(2) + '</b><small>元</small></div>' +
+          '<div class="std-box"><span>卖货 ROI · 标准值</span><b>' + r.stdRoi.toFixed(2) + '</b><small>预设目标投产比</small></div>';
+      }
+
+      /* 手动测试 */
+      if (state.manualOn) renderManual();
+      else document.getElementById('manualBox').innerHTML = '';
+    }
+
+    function fmtCoef(n) {
+      return n > 10 ? String(Math.round(n)) : n.toFixed(2);
+    }
+
+    function renderManual() {
+      var box = document.getElementById('manualBox');
+      var v = state.vals[state.mode];
+      var r = compute(state.mode, v);
+      if (state.manual == null) state.manual = trunc(r.stdRoi, 2);
+      box.style.display = '';
+      // 10 以下细档（0.01），10 以上整数档（1）；小于 10 显示两位小数，10 及以上整数
+      var chipVals = [0.5, 1, 1.6, 2.2, 2.8, 3.3, 3.9, 4.8, 6, 8, 10, 12, 15, 20, 30, 50, 100];
+      var chips = chipVals.map(function (c) {
+        return { v: c, label: c < 10 ? c.toFixed(2) : String(c), std: false };
+      });
+      // 增加「卖货 ROI 标准值」快捷档（若与已有档位重合则直接标记，避免重复按钮）
+      var stdVal = trunc(r.stdRoi, 2);
+      var stdLabel = '标准值 ' + (stdVal < 10 ? stdVal.toFixed(2) : String(stdVal));
+      var stdMarked = false;
+      chips.forEach(function (c) {
+        if (Math.abs(c.v - stdVal) < 0.005) { c.std = true; c.label = stdLabel; stdMarked = true; }
+      });
+      if (!stdMarked) chips.push({ v: stdVal, label: stdLabel, std: true });
+      var lo = trunc(state.manual * .8, 4);
+      var hi = trunc(state.manual * 1.2, 4);
+      box.innerHTML =
+        '<div class="m-row"><div class="m-head"><span>ROI 系数（0.5 ~ 100，10 以上按整数）</span><b id="mVal">' + fmtCoef(state.manual) + '</b></div>' +
+        '<input type="range" id="mRange" min="0.5" max="100" step="' + (state.manual > 10 ? '1' : '0.01') + '" value="' + state.manual + '" style="width:100%;height:44px" />' +
+        '<div class="m-scroll" id="mChips">' + chips.map(function (c) {
+          var on = Math.abs(c.v - state.manual) < 0.005 ? 'on' : '';
+          var stdCls = c.std ? 'std' : '';
+          return '<button type="button" class="m-chip ' + stdCls + ' ' + on + '" data-c="' + c.v + '">' + c.label + '</button>';
+        }).join('') + '</div></div>' +
+        '<div class="param-grid" style="margin-top:10px">' +
+        '<div class="param"><span>实际出价范围（-20%~+20%）</span><b>' + lo.toFixed(2) + '~' + hi.toFixed(2) + '</b><small>系统成本保护下的出价区间</small></div>' +
+        '<div class="param"><span>实际目标 ROI 范围</span><b>' + trunc(state.manual * .8, 2).toFixed(2) + '~' + trunc(state.manual * 1.2, 2).toFixed(2) + '</b><small>标准值 ' + fmtCoef(state.manual) + '</small></div>' +
+        '</div>';
+
+      var range = document.getElementById('mRange');
+      range.addEventListener('input', function () {
+        var val = parseFloat(range.value);
+        state.manual = val > 10 ? Math.round(val) : val;
+        // 10 以上步长切为 1（整数递增），及以下回到 0.01
+        var nextStep = state.manual > 10 ? '1' : '0.01';
+        if (range.step !== nextStep) { range.step = nextStep; range.value = state.manual; }
+        var mv = document.getElementById('mVal');
+        if (mv) mv.textContent = fmtCoef(state.manual);
+        // 只更新数值，避免重建滑块导致拖动中断
+        var pg = box.querySelectorAll('.param b');
+        if (pg.length === 2) {
+          pg[0].textContent = trunc(state.manual * .8, 4).toFixed(2) + '~' + trunc(state.manual * 1.2, 4).toFixed(2);
+          pg[1].textContent = trunc(state.manual * .8, 2).toFixed(2) + '~' + trunc(state.manual * 1.2, 2).toFixed(2);
+        }
+        box.querySelectorAll('.m-chip').forEach(function (b) {
+          b.classList.toggle('on', Math.abs(parseFloat(b.getAttribute('data-c')) - state.manual) < 0.005);
+        });
+      });
+      box.querySelectorAll('.m-chip').forEach(function (b) {
+        b.addEventListener('click', function () {
+          state.manual = parseFloat(b.getAttribute('data-c'));
+          range.value = state.manual;
+          range.dispatchEvent(new Event('input'));
+        });
+      });
+    }
+
+    /* ── 事件 ── */
+    var tabs = document.querySelector('.tabs');
+    tabs.addEventListener('click', function (e) {
+      var btn = e.target.closest('button[data-mode]');
+      if (!btn) return;
+      var mode = btn.getAttribute('data-mode');
+      if (mode === state.mode) return;
+      state.mode = mode;
+      state.manualOn = false;
+      state.manual = null;
+      tabs.querySelectorAll('button').forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      document.querySelector('.switch').classList.remove('on');
+      document.getElementById('manualBox').style.display = 'none';
+      renderFields();
+      update();
+    });
+
+    var sw = document.querySelector('.switch');
+    sw.addEventListener('click', function () {
+      state.manualOn = !state.manualOn;
+      sw.classList.toggle('on', state.manualOn);
+      if (state.manualOn && state.manual == null) {
+        var r = compute(state.mode, state.vals[state.mode]);
+        state.manual = trunc(r.stdRoi, 2);
+      }
+      var box = document.getElementById('manualBox');
+      if (state.manualOn) { renderManual(); }
+      else { box.style.display = 'none'; box.innerHTML = ''; }
+    });
+
+    var toastTimer = null;
+    function toast(msg) {
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { t.classList.remove('show'); }, 1600);
+    }
+
+    renderFields();
+    update();
+  })();
+  </script><!--pnid:BMHxugQTVC7ytEJ1ILR3BX-->
+  <!--pnid:DqslU1HgavIiYJ8gpvJ2b9--><!-- [/PAGE:SCRIPT] --><!--pnid:IqKoEfD4gntTAlGZRM99xa-->
+
+
+</body><!--pnid:b4Zx95EQKaBS7a3NmYFH8g--></html>
